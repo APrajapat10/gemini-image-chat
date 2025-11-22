@@ -1,11 +1,15 @@
-# Gemini Image Chat
+# ImaginAI
 
-A React application that uses Google's Gemini AI (gemini-2.0-flash-exp) to chat and display both text and image responses.
+A React application that uses Google's Gemini AI (gemini-3-pro-image-preview) to chat and display both text and image responses.
+
+**Created by Abhishek Prajapat**
 
 ## Features
 
 - 💬 Chat interface with Gemini AI
-- 🖼️ Display image responses from Gemini
+- 🖼️ Upload and display images
+- ✨ Generate images with AI
+- ⬇️ Download generated images
 - 📱 Modern, responsive UI
 - ⚡ Built with Vite for fast development
 
@@ -17,10 +21,23 @@ A React application that uses Google's Gemini AI (gemini-2.0-flash-exp) to chat 
 
 ## Installation
 
-1. Install dependencies:
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd gemini-image-chat
+```
+
+2. Install dependencies:
 ```bash
 npm install
 ```
+
+3. Create a `.env` file in the root directory:
+```bash
+VITE_GEMINI_API_KEY=your_api_key_here
+```
+
+   Replace `your_api_key_here` with your actual Gemini API key from [Google AI Studio](https://makersuite.google.com/app/apikey).
 
 ## Usage
 
@@ -31,9 +48,15 @@ npm run dev
 
 2. Open your browser and navigate to the URL shown in the terminal (usually `http://localhost:5173`)
 
-3. Enter your Gemini API key when prompted
+3. Start chatting! The app will display both text and image responses from Gemini.
 
-4. Start chatting! The app will display both text and image responses from Gemini.
+## Environment Variables
+
+The app requires the following environment variable:
+
+- `VITE_GEMINI_API_KEY`: Your Gemini API key (required)
+
+**Important**: Never commit your `.env` file to version control. The `.env` file is already included in `.gitignore`.
 
 ## Project Structure
 
@@ -59,7 +82,16 @@ The built files will be in the `dist` directory.
 
 ## Notes
 
-- Your API key is stored only in the browser's memory and is not persisted
-- The app uses `gemini-2.0-flash-exp` model which supports both text and image generation
+- The app uses `gemini-3-pro-image-preview` model which supports both text and image generation
+- Each message is independent (no conversation context)
+- Supports up to 14 images per message (max 7MB each)
+- Supported image formats: PNG, JPEG, WebP, HEIC, HEIF
 - Image responses are displayed inline when available
+- You can download any image by hovering over it and clicking the download button
+
+## Security
+
+- Your API key is stored in the `.env` file (not committed to git)
+- Never share your API key or commit it to version control
+- The `.env` file is already included in `.gitignore`
 

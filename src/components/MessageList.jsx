@@ -8,7 +8,17 @@ function MessageList({ messages, isLoading }) {
         <div className="welcome-content">
           <h2>Welcome to ImaginAI! 👋</h2>
           <p className="subtitle">Chat with AI and generate images</p>
-          <p className="creator-credit">Created by Abhishek Prajapat</p>
+          <p className="creator-credit">
+            Created by{' '}
+            <a 
+              href="https://github.com/aprajapat10" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="creator-link"
+            >
+              Abhishek Prajapat
+            </a>
+          </p>
           
           <div className="help-section">
             <div className="help-item">

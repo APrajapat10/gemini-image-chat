@@ -30,6 +30,21 @@
   font-weight: 400;
 }
 
+.github-link {
+  color: white;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.github-link:hover {
+  opacity: 1;
+  text-decoration-thickness: 2px;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
 .chat-messages {
   flex: 1;
   overflow-y: auto;

@@ -46,6 +46,20 @@
   font-style: italic;
 }
 
+.creator-link {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.creator-link:hover {
+  color: #764ba2;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+
 .help-section {
   display: flex;
   flex-direction: column;

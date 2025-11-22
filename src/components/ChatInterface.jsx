@@ -111,7 +111,17 @@ function ChatInterface({ genAI }) {
     <div className="chat-container">
       <div className="chat-header">
         <h1>ImaginAI</h1>
-        <p className="model-info">Powered by Gemini • Created by Abhishek Prajapat</p>
+        <p className="model-info">
+          Powered by Gemini • Created by{' '}
+          <a 
+            href="https://github.com/aprajapat10" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="github-link"
+          >
+            Abhishek Prajapat
+          </a>
+        </p>
       </div>
       <div className="chat-messages">
         <MessageList messages={messages} isLoading={isLoading} />

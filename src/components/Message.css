@@ -1,0 +1,213 @@
+.message {
+  display: flex;
+  margin-bottom: 12px;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.user-message {
+  justify-content: flex-end;
+}
+
+.assistant-message {
+  justify-content: flex-start;
+}
+
+.message-content {
+  max-width: 75%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  word-wrap: break-word;
+  position: relative;
+}
+
+.user-message .message-content {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.assistant-message .message-content {
+  background: white;
+  color: #333;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.message-text {
+  margin-bottom: 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.message-text:not(:last-child) {
+  margin-bottom: 12px;
+}
+
+.message-images {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 0;
+}
+
+.message-images:first-child {
+  margin-top: 0;
+}
+
+.image-wrapper {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f0f0f0;
+}
+
+.image-wrapper:hover .download-button,
+.image-wrapper:active .download-button {
+  opacity: 1;
+}
+
+.response-image {
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 500px;
+  border-radius: 12px;
+  display: block;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  image-rendering: high-quality;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+.download-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  opacity: 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  touch-action: manipulation;
+  z-index: 10;
+}
+
+.download-button:hover {
+  background: rgba(0, 0, 0, 0.9);
+  transform: scale(1.05);
+}
+
+.download-button:active {
+  transform: scale(0.95);
+  background: rgba(0, 0, 0, 0.95);
+}
+
+.user-message .download-button {
+  background: rgba(255, 255, 255, 0.95);
+  color: #667eea;
+}
+
+.user-message .download-button:hover {
+  background: rgba(255, 255, 255, 1);
+}
+
+.message-timestamp {
+  font-size: 0.7rem;
+  opacity: 0.7;
+  margin-top: 6px;
+  font-weight: 400;
+}
+
+.user-message .message-timestamp {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.assistant-message .message-timestamp {
+  color: #666;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .message {
+    margin-bottom: 10px;
+  }
+  
+  .message-content {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 16px;
+  }
+  
+  .message-text {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  
+  .response-image {
+    max-height: 300px;
+    border-radius: 10px;
+  }
+  
+  .download-button {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    top: 8px;
+    right: 8px;
+    opacity: 0.85;
+  }
+  
+  .image-wrapper:hover .download-button,
+  .image-wrapper:active .download-button,
+  .image-wrapper:focus-within .download-button {
+    opacity: 1;
+  }
+  
+  /* Make download button always visible on touch devices */
+  @media (hover: none) and (pointer: coarse) {
+    .download-button {
+      opacity: 0.9;
+    }
+    
+    .image-wrapper:active .download-button {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+  }
+  
+  .message-timestamp {
+    font-size: 0.65rem;
+    margin-top: 4px;
+  }
+}
+
